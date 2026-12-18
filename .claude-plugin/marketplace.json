@@ -1,0 +1,14 @@
+{
+  "name": "wbb-gm",
+  "owner": { "name": "Max Winnick" },
+  "description": "WBB Scout: recruiting and scouting workspace for a women's college basketball staff.",
+  "plugins": [
+    {
+      "name": "wbb-scout",
+      "source": "./wbb-scout",
+      "description": "Women's college basketball analytics: build your own local Synergy + ESPN database, ask Claude about players, teams, recruits and the portal, and run the WBB Scout web app with an AI Assistant.",
+      "version": "0.3.0",
+      "category": "data"
+    }
+  ]
+}

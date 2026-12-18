@@ -1,0 +1,25 @@
+name: Release
+# Push a tag like v0.3.0 to publish the staff download (code + built web app, never data) on the Releases page.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -e ".[dev]" && pytest -q
+        working-directory: wbb-scout/backend
+      - run: wbb-scout/scripts/build-release.sh "${GITHUB_REF_NAME#v}"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            wbb-scout/release/*.zip
+            wbb-scout/release/*.zip.sha256
+          generate_release_notes: true

@@ -1,0 +1,37 @@
+{
+  "name": "wbb-scout",
+  "version": "0.3.0",
+  "description": "WBB Scout: NCAA D1 women's basketball analytics (recruiting, transfer portal, team style, pipelines) over a local database you build from your own Synergy API access + ESPN. Includes an MCP server for Claude and a local web app with an AI Assistant.",
+  "author": { "name": "Max Winnick" },
+  "keywords": ["basketball", "ncaa", "recruiting", "synergy", "analytics"],
+  "userConfig": {
+    "synergy_client_id": {
+      "type": "string",
+      "title": "Synergy client ID",
+      "description": "OAuth client id for the Synergy Sports External Basketball API (from your program's Synergy account).",
+      "sensitive": true,
+      "required": true
+    },
+    "synergy_client_secret": {
+      "type": "string",
+      "title": "Synergy client secret",
+      "description": "OAuth client secret for the Synergy Sports External Basketball API.",
+      "sensitive": true,
+      "required": true
+    },
+    "anthropic_api_key": {
+      "type": "string",
+      "title": "Anthropic API key (optional)",
+      "description": "Only needed for the AI Assistant tab in the web app. Asking Claude Code itself works without it.",
+      "sensitive": true,
+      "required": false
+    },
+    "assistant_model": {
+      "type": "string",
+      "title": "AI Assistant default model",
+      "description": "Default model for the web app's AI Assistant (you can switch in the app).",
+      "default": "claude-opus-5-5",
+      "required": false
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# secrets
+.env
+**/.env
+env
+**/env
+!**/.env.example
+
+# local data (licensed Synergy data must never be committed)
+**/data/*.duckdb*
+**/data/*.log
+**/data/raw/
+
+# build / deps
+**/.venv/
+**/*.egg-info/
+**/__pycache__/
+**/node_modules/
+**/dist/
+**/.ruff_cache/
+**/.pytest_cache/
+
+# local tooling
+.DS_Store
+.claude/

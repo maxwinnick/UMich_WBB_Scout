@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "wbb-scout": {
+      "command": "bash",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/run-mcp.sh"],
+      "env": {
+        "SYNERGY_CLIENT_ID": "${user_config.synergy_client_id}",
+        "SYNERGY_CLIENT_SECRET": "${user_config.synergy_client_secret}",
+        "ANTHROPIC_API_KEY": "${user_config.anthropic_api_key}",
+        "ASSISTANT_MODEL": "${user_config.assistant_model}",
+        "WBB_DB_PATH": "${CLAUDE_PLUGIN_DATA}/wbb.duckdb",
+        "CLAUDE_PLUGIN_DATA": "${CLAUDE_PLUGIN_DATA}",
+        "WBB_UI_URL": "http://localhost:5173"
+      }
+    }
+  }
+}

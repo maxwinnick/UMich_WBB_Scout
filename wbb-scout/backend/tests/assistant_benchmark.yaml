@@ -1,0 +1,64 @@
+# AI Assistant benchmark: 10 questions with answers pulled from the live API/tools on 2026-10-28 (database as of the
+# 2026-10-18 ingest). Values can drift after re-ingests or model recalibration (e.g. value over rank); `source` says
+# where each expected value comes from so it can be re-checked.
+#
+# A question passes when the answer contains every `contains` string (case-insensitive) and, for each `numbers` entry,
+# some number in the answer within `tol` of `value`.
+#
+# Run (needs ANTHROPIC_API_KEY or anthropic_api_key in wbb-scout/.env):
+#   cd wbb-scout/backend && .venv/bin/python tests/run_assistant_benchmark.py --models claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5
+
+questions:
+  - id: top_recruit_2020
+    q: Who was ESPN's #1 recruit in the 2020 class, and what tier did her college career reach?
+    contains: [Bueckers, Star]
+    source: find_recruits(class_year=2020)
+
+  - id: rank_spearman
+    q: Overall, how well does ESPN's recruiting rank predict college outcomes? Give the rank-outcome correlation.
+    numbers: [{value: 0.456, tol: 0.006}]
+    source: overview_findings -> kpis.rank_outcome_spearman
+
+  - id: top25_star_rate
+    q: What share of ESPN top-25 recruits became Stars in college?
+    numbers: [{value: 58.2, tol: 0.6}]
+    source: overview_findings -> kpis.top25_star_rate
+
+  - id: best_team_2026
+    q: Which team had the best net rating in the 2025-26 season?
+    contains: [South Carolina]
+    source: list_teams(season_year=2026)[0]
+
+  - id: iowa_net_rank
+    q: Where did Iowa rank nationally in net rating in 2025-26?
+    contains: [Iowa]
+    numbers: [{value: 10, tol: 0}]
+    source: list_teams(season_year=2026, query="Iowa")
+
+  - id: biggest_steal_2021
+    q: Who was the biggest steal of the 2021 recruiting class relative to her ESPN rank?
+    contains: [Samara Spencer]
+    source: find_recruits(class_year=2021, sort=value_over_rank)[0]  (value over rank ≈ 49.3)
+
+  - id: aau_most_stars
+    q: Which AAU program has produced the most Stars?
+    contains: [North Tartan]
+    numbers: [{value: 21, tol: 0}]
+    source: aau_programs()[0]
+
+  - id: state_most_players
+    q: Which state produces the most D1 women's basketball players, and how many?
+    contains: [Texas]
+    numbers: [{value: 953, tol: 0}]
+    source: geo_summary(level=state)[0]  (area TX)
+
+  - id: clark_recruit
+    q: What was Caitlin Clark's ESPN ranking coming out of high school, and which class was she in?
+    contains: [Clark]
+    numbers: [{value: 4, tol: 0}, {value: 2020, tol: 0}]
+    source: get_player / area_detail(state, IA)
+
+  - id: player_seasons_2026
+    q: How many D1 player-seasons are in the database for 2025-26?
+    numbers: [{value: 4672, tol: 0}]
+    source: run_sql("select count(*) from syn_player_seasons where season_year = 2026")

@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+
+/* ---- Design tokens --------------------------------------------------------
+   Chrome: cool neutrals on white, one restrained orange accent (active state, links, focus). Never data.
+   Text:   three ink steps, each 4.5:1 or better on every surface it sits on.
+   Data:   diverging blue <-> red for value-over-rank (blue = ESPN under-ranked her),
+           categorical slots 1-3 for <=3-series scatters, blue ramp for ordinal tiers.
+   Dark is a selected palette, not an inversion. The two dark blocks below must stay identical:
+   one follows the system setting, the other the in-app switch. */
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --border: #e4e7ec;
+  --text: #0f1419;
+  --text-2: #414a57;
+  --text-3: #5f6875;
+  --accent: #d4541c;
+  --accent-text: #b0420f;
+  --accent-soft: #fdeee6;
+  --grid: #eceff3;
+  --border-control: #7f8794;
+  --focus: var(--accent);
+  --pos: #2a78d6;
+  --neg: #e34948;
+  --pos-text: #1f66bd;
+  --neg-text: #c8322f;
+  --mid: #c5cad2;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --t-star: #104281;
+  --t-starter: #256abf;
+  --t-rotation: #5598e7;
+  --t-reserve: #86b6ef;
+  --t-none: #c5cad2;
+  --shadow-border: 0 0 0 1px oklch(0 0 0 / 0.07), 0 1px 2px -1px oklch(0 0 0 / 0.05);
+  --shadow-pop: 0 0 0 1px oklch(0 0 0 / 0.08), 0 4px 12px -2px oklch(0 0 0 / 0.10), 0 16px 40px -12px oklch(0 0 0 / 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) {
+    color-scheme: dark;
+    --bg: #0d0f12;
+    --surface: #15181c;
+    --surface-2: #1d2126;
+    --border: #2a2f36;
+    --text: #eef0f3;
+    --text-2: #b9c0ca;
+    --text-3: #8f97a3;
+    --accent: #f0703a;
+    --accent-text: #f37a45;
+    --accent-soft: #33201a;
+    --grid: #23272d;
+    --border-control: #6b7380;
+    --focus: var(--accent);
+    --pos: #3987e5;
+    --neg: #e66767;
+    --pos-text: #5b9df0;
+    --neg-text: #ee7272;
+    --mid: #4a505a;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --t-star: #9ec5f4;
+    --t-starter: #5598e7;
+    --t-rotation: #256abf;
+    --t-reserve: #184f95;
+    --t-none: #4a505a;
+    --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
+    --shadow-pop: 0 0 0 1px oklch(1 0 0 / 0.13), 0 16px 40px -12px oklch(0 0 0 / 0.7);
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d0f12;
+  --surface: #15181c;
+  --surface-2: #1d2126;
+  --border: #2a2f36;
+  --text: #eef0f3;
+  --text-2: #b9c0ca;
+  --text-3: #8f97a3;
+  --accent: #f0703a;
+  --accent-text: #f37a45;
+  --accent-soft: #33201a;
+  --grid: #23272d;
+  --border-control: #6b7380;
+  --focus: var(--accent);
+  --pos: #3987e5;
+  --neg: #e66767;
+  --pos-text: #5b9df0;
+  --neg-text: #ee7272;
+  --mid: #4a505a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --t-star: #9ec5f4;
+  --t-starter: #5598e7;
+  --t-rotation: #256abf;
+  --t-reserve: #184f95;
+  --t-none: #4a505a;
+  --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
+  --shadow-pop: 0 0 0 1px oklch(1 0 0 / 0.13), 0 16px 40px -12px oklch(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-text);
+  --color-pos: var(--pos);
+  --color-neg: var(--neg);
+  --color-pos-ink: var(--pos-text);
+  --color-neg-ink: var(--neg-text);
+  --color-control: var(--border-control);
+
+  /* Type scale: eleven roles in rem. Small roles keep the 1.5 body line-height; headings tighten and track in. */
+  --text-micro: 0.6875rem;                                    /* 11px: tags, dense labels */
+  --text-caption: 0.75rem;                                    /* 12px: table headers, hints */
+  --text-ui: 0.8125rem;                                       /* 13px: controls and table cells */
+  --text-body: 0.875rem;                                      /* 14px: running text */
+  --text-title: 0.9375rem;  --text-title--line-height: 1.35;  /* 15px: card titles */
+  --text-lead: 1rem;        --text-lead--line-height: 1.4;    /* 16px */
+  --text-h3: 1.125rem;      --text-h3--line-height: 1.3;      --text-h3--letter-spacing: -0.01em;
+  --text-h2: 1.375rem;      --text-h2--line-height: 1.25;     --text-h2--letter-spacing: -0.015em;
+  --text-kpi: 1.75rem;      --text-kpi--line-height: 1.1;     --text-kpi--letter-spacing: -0.02em;   /* KPI figures */
+  --text-h1: 1.75rem;       --text-h1--line-height: 1.15;     --text-h1--letter-spacing: -0.02em;    /* page titles */
+  --text-hero: 2rem;        --text-hero--line-height: 1.1;    --text-hero--letter-spacing: -0.022em; /* player / team names */
+}
+
+html, body, #root { height: 100%; }
+html { scroll-padding-block-start: 1rem; -webkit-tap-highlight-color: transparent; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.tabular, table { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: var(--accent-soft); color: var(--text); }
+
+/* ---- Focus: one visible ring for every keyboard stop --------------------- */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; border-radius: inherit; }
+/* an input drawn without its own box (the box is its wrapper): the wrapper takes the ring */
+.bare-input, .bare-input:focus-visible { outline: none; }
+:has(> .bare-input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 0; }
+@media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
+
+/* ---- Controls ------------------------------------------------------------ */
+input:not([type='checkbox'], [type='radio'], [type='range'], .bare-input), select, textarea:not(.bare-input),
+:has(> .bare-input) { border-color: var(--border-control); }
+/* iOS zooms the page on focus when a field's text is under 16px */
+@media (pointer: coarse) { input, select, textarea { font-size: 1rem; } }
+button:not(:disabled), [role='link'], summary { cursor: pointer; }
+.press { transition: scale 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out; }
+.press:not(:disabled):active { scale: 0.96; }
+/* a small glyph with a 24px+ target */
+.hit { position: relative; }
+.hit::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 28px; height: 28px; translate: -50% -50%; }
+
+/* ---- Surfaces: shadow for elevation, borders for structure ---------------- */
+.card { border: 1px solid transparent; background: var(--surface); box-shadow: var(--shadow-border); }
+.pop { border: 1px solid transparent; background: var(--surface); box-shadow: var(--shadow-pop); overscroll-behavior: contain; }
+.scroll-x { overflow-x: auto; overscroll-behavior-x: contain; }
+
+/* ---- Icons: stroke stays 2px on screen whatever size the icon is drawn at - */
+.lucide * { vector-effect: non-scaling-stroke; }
+.icon-regular { stroke-width: 1.5; }
+
+/* ---- Skip link ----------------------------------------------------------- */
+.skip-link { position: absolute; inset-inline-start: 0.5rem; top: -4rem; z-index: 100; border-radius: 0.5rem;
+  background: var(--surface); padding: 0.5rem 0.75rem; font-size: 0.8125rem; font-weight: 600; color: var(--text);
+  box-shadow: var(--shadow-pop); }
+.skip-link:focus-visible { top: 0.5rem; }
+
+/* ---- Motion --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .press:not(:disabled):active { scale: 1; }
+}
+/* switching theme: no colour transition may run, or every surface smears at once */
+.no-transitions, .no-transitions * { transition: none !important; }
+
+/* Recharts: recessive axes & grid */
+.recharts-cartesian-axis-tick-value { fill: var(--text-3); font-size: 11px; }
+.recharts-cartesian-grid line { stroke: var(--grid); }
+.recharts-label { fill: var(--text-2); font-size: 12px; }

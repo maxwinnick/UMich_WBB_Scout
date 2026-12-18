@@ -1,0 +1,25 @@
+.env
+data/*.duckdb*
+backend/.venv/
+backend/*.egg-info/
+__pycache__/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+env
+# plugin / setup runtime files (CLAUDE_PLUGIN_DATA falls back to data/)
+data/logs/
+data/run/
+data/venv/
+data/setup_state.json
+data/setup_coverage.json
+data/backups/
+release/
+data/synergy_api_snapshot.json
+data/synergy_api_changes.json
+data/load-prefs.json
+data/load-data.pid
+data/updates/
+# internal planning notes and Synergy's own API document: not for the public repository
+docs/
+GUIDE.md

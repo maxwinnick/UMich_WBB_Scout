@@ -1,0 +1,216 @@
+{
+  "cis": {
+    "group": "Outcomes",
+    "title": "Contextual Impact Score (CIS)",
+    "short": "Our single number for how valuable a player was in a season, as a percentile among all D1 players that year.",
+    "long": "Raw points mislead: a 5-ppg starter on a top-10 team can matter more than an 18-ppg scorer on a bad team. CIS blends what a player added (Synergy wins added and impact) with context (how good her team was and how much she played on it). Players with very few possessions are ranked among themselves in the bottom quarter so they never look like stars.",
+    "formula": "w₁·z(wins added) + w₂·z(Synergy impact) + w₃·z(team net rating)·minutes share + w₄·z(defensive impact) — weights set on the Calibration page",
+    "source": "Synergy /playerimpactstats, /teamadjustedstats, box scores"
+  },
+  "outcome": {
+    "group": "Outcomes",
+    "title": "College outcome",
+    "short": "How a recruit's college career turned out: the average of her best two seasons in her first four years, measured on Team-Neutral Talent by default (CIS if switched on the Calibration page).",
+    "long": "Using the best two seasons rewards players who became really good without punishing a slow freshman year or an injury year. Recruits we linked to college data but who never played meaningful D1 minutes score 0; recruits we could not link are left out instead of being counted as busts.",
+    "formula": "mean(best N season percentiles within first M seasons), N=2, M=4; percentile = TNT pct (default) or CIS pct"
+  },
+  "tier": {
+    "group": "Outcomes",
+    "title": "Tiers",
+    "short": "Outcome buckets: Star ≥ 90th percentile, Starter ≥ 70th, Rotation ≥ 40th, Reserve below.",
+    "long": "Cut-offs are adjustable on the Calibration page."
+  },
+  "value_over_rank": {
+    "group": "Recruiting",
+    "title": "Value over rank",
+    "short": "How much better (or worse) a recruit turned out than players ranked about the same — the core \"inefficiency\" signal.",
+    "long": "For each class we fit the typical outcome at every ESPN rank (better rank never predicts worse). A player's value over rank is her outcome minus that expectation, in percentile points. +20 means she turned out 20 points better than the rank implied: ESPN under-ranked her. Averaging it by archetype, region, or AAU circuit shows who ESPN systematically misjudges.",
+    "formula": "outcome − expected outcome for ESPN rank (isotonic fit on log rank, per class)"
+  },
+  "espn_rank": {
+    "group": "Recruiting",
+    "title": "ESPN rank / grade",
+    "short": "ESPN's class ranking (HoopGurlz / SC Next). For the 2023+ classes ESPN no longer publishes ranks in its data, so we rank by ESPN grade.",
+    "long": "Players outside the ranked top 100 appear as #101. Grades run ~85–98.",
+    "source": "ESPN core recruiting API"
+  },
+  "rank_spearman": {
+    "group": "Recruiting",
+    "title": "Rank ↔ outcome (Spearman ρ)",
+    "short": "How well ESPN's order predicts college outcomes. 1.0 = perfect order, 0 = no relationship."
+  },
+  "archetype": {
+    "group": "Players",
+    "title": "Archetype (Synergy offensive role)",
+    "short": "Synergy's classification of how a player is used on offense, e.g. Rim Finishing Big, Scoring Ball Handler, Spot-Up Shooting Wing.",
+    "source": "Synergy /playerroles"
+  },
+  "usage": {
+    "group": "Players",
+    "title": "Usage",
+    "short": "Share of her team's possessions a player finishes (shot, turnover, or free throws) while she is on the floor.",
+    "formula": "player possessions ÷ (team possessions × her share of team minutes)"
+  },
+  "ppp": {
+    "group": "Efficiency",
+    "title": "PPP — points per possession",
+    "short": "Points scored per possession used. ~0.85 is roughly D1 average; 1.0+ is very efficient.",
+    "long": "Synergy counts putbacks as their own possessions, so PPP from possession data reads a little lower than opponent-adjusted team PPP."
+  },
+  "pps": {
+    "group": "Efficiency",
+    "title": "PPS — points per shot",
+    "short": "Points scored per field-goal attempt, including free throws on and-ones."
+  },
+  "shot_quality": {
+    "group": "Efficiency",
+    "title": "Shot quality (xPPS)",
+    "short": "Synergy's expected points for the shots taken — how good the looks were, regardless of whether they went in.",
+    "long": "Based on shot location, defender distance and shot type. A team that creates open corner threes and layups has high shot quality.",
+    "source": "Synergy possession events (shotQuality)"
+  },
+  "shot_making": {
+    "group": "Efficiency",
+    "title": "Shot making",
+    "short": "Actual points per shot minus expected (shot quality). Positive = she makes more than the looks deserve.",
+    "formula": "PPS − xPPS"
+  },
+  "ts": {
+    "group": "Efficiency",
+    "title": "True shooting %",
+    "short": "Scoring efficiency counting 2s, 3s and free throws.",
+    "formula": "PTS ÷ (2 × (FGA + 0.44 × FTA))"
+  },
+  "efg": {
+    "group": "Efficiency",
+    "title": "Effective FG %",
+    "short": "Field-goal % with threes worth 1.5×.",
+    "formula": "(FGM + 0.5 × 3PM) ÷ FGA"
+  },
+  "per40": {
+    "group": "Players",
+    "title": "Per 40",
+    "short": "Stats scaled to 40 minutes so bench and starters compare fairly. Percentiles are among D1 players with 200+ minutes that season."
+  },
+  "zones": {
+    "group": "Court",
+    "title": "Shot zones",
+    "short": "Rim (within 4 ft), Paint (rest of the lane), Mid-range (other 2s), Corner 3, Above-break 3.",
+    "long": "Computed from Synergy shot coordinates on an NCAA women's court (22'1¾\" arc, 21'7⅞\" corners). \"vs D1\" compares points per shot to the D1 average in the same zone that season."
+  },
+  "hot_zones": {
+    "group": "Court",
+    "title": "Hot zones",
+    "short": "Each square is a 3×3 ft area. Color = points per shot vs. the D1 average for that zone (blue better, red worse); size = how many shots.",
+    "long": "On \"What they allow\" charts, blue means the defense holds opponents below the D1 average there."
+  },
+  "situations": {
+    "group": "Court",
+    "title": "Situations",
+    "short": "Efficiency in specific contexts: catch & shoot vs off the dribble, guarded vs open, pick & roll, transition, against man/zone/press, after timeouts, out-of-bounds plays, short clock, and clutch (last 5:00 of the 4th/OT within 5).",
+    "source": "Synergy possession event tags"
+  },
+  "four_factors": {
+    "group": "Teams",
+    "title": "Four factors",
+    "short": "Shooting (eFG%), ball security (turnover %), free throws (FT rate), plus 3P% and shot quality — on both ends, opponent-adjusted by Synergy.",
+    "long": "Percentiles are among D1 teams that season; on defense higher = better (they hold opponents down)."
+  },
+  "net_rating": {
+    "group": "Teams",
+    "title": "Net rating",
+    "short": "Synergy's opponent-adjusted net efficiency. Used to rank teams; the scale is Synergy's own (not points per possession)."
+  },
+  "pace": {
+    "group": "Teams",
+    "title": "Pace",
+    "short": "Possessions per game."
+  },
+  "style_tags": {
+    "group": "Teams",
+    "title": "Style tags",
+    "short": "Automatic labels when a team is in the top (or bottom) quarter of D1 for a style signal — e.g. \"Pick-and-roll heavy\" = top 25% in P&R ball-handler frequency."
+  },
+  "lineups": {
+    "group": "Teams",
+    "title": "Lineups & on/off",
+    "short": "Offensive efficiency of 5-player units, and team PPP with each player on vs off the floor. Offense only (Synergy's feed lists the offensive five)."
+  },
+  "needs": {
+    "group": "Teams",
+    "title": "Team needs",
+    "short": "For each of 10 skills, the share of the team's volume that is leaving (graduating, transferring, or projected out), weighted up when the skill is central to how the team plays.",
+    "formula": "share leaving × √(team usage of the skill ÷ D1 average)"
+  },
+  "fit": {
+    "group": "Teams",
+    "title": "Portal fit score",
+    "short": "Ranks portal entrants for a team: strength in the team's top 4 needs (per-40 volume + efficiency percentiles) blended with overall impact.",
+    "formula": "need weight × need strength + (1 − need weight) × CIS percentile (65/35 by default)"
+  },
+  "development": {
+    "group": "Pipelines",
+    "title": "Development score",
+    "short": "Average value over rank of a program's ESPN-ranked signees. Positive = their recruits beat what their ranking predicted.",
+    "long": "Partly reflects player development, partly evaluation (signing under-ranked players), partly injuries. Needs 3+ signees."
+  },
+  "pipeline": {
+    "group": "Pipelines",
+    "title": "Origins & pipelines",
+    "short": "Where players are from (hometown → metro, state, Census division, country) and where they play. Hometowns come from ESPN recruit profiles or ESPN player bios.",
+    "long": "Metros: a city within 45 miles of a recruiting metro's center rolls up to it, otherwise \"Rest of <state>\".",
+    "source": "ESPN athlete & recruit records, US Census Gazetteer"
+  },
+  "unranked_stars": {
+    "group": "Pipelines",
+    "title": "Unranked stars",
+    "short": "Players from an area who reached Star level (90th+ percentile CIS) without being in ESPN's top 100 — a direct measure of missed talent."
+  },
+  "in_state": {
+    "group": "Pipelines",
+    "title": "In-state %",
+    "short": "Share of players from an area (or on a roster) whose first college is in their home state."
+  },
+  "aau": {
+    "group": "Pipelines",
+    "title": "AAU programs & circuits",
+    "short": "Grassroots team (most recent) on the Nike EYBL, Adidas 3SSB or Under Armour UAA girls' circuits, from Synergy career records. \"No shoe circuit\" = none found."
+  },
+  "circuit_stats": {
+    "group": "Players",
+    "title": "Grassroots, high school and WNBA lines",
+    "short": "Season lines from Synergy for girls' shoe circuits (Nike EYBL, Adidas, Under Armour, New Balance P32, Puma PRO16), high school and the WNBA. They cover only the games Synergy logged, so a circuit line can be a handful of games. Class year is estimated from her age group (17U in summer 2025 = class of 2026 at the earliest)."
+  },
+  "comps": {
+    "group": "Players",
+    "title": "Comps",
+    "short": "Historical comps are the most similar player-seasons from earlier years (play-type mix, shot diet, per-40 box score, usage, efficiency) — with what happened to them next. Synergy comps are Synergy's own similarity model."
+  },
+  "calibration": {
+    "group": "Model",
+    "title": "Calibration",
+    "short": "The staff labels players they know (Success / Solid / Disappointing). We measure how well the model agrees, let you adjust its weights live, and can search for weights that agree best.",
+    "long": "Agreement = Spearman correlation between the labels and model outcomes, plus the share of players whose model tier matches the label. Fitting prefers settings close to the current ones unless the labels clearly say otherwise."
+  },
+  "tnt": {
+    "group": "Outcomes",
+    "title": "Team-Neutral Talent (TNT)",
+    "short": "What a player would produce on an average D1 team: her Synergy impact with the team boost removed, plus a program prior for small samples.",
+    "long": "Synergy impact rises with team quality (correlation 0.64 with team net rating), so a 6-ppg UConn player and a 6-ppg FAU player can't be compared directly. Fit from about 2,700 players who changed schools: a player's impact rises about 0.035 per point of her new team's net rating (measured against that team's rating the year before she arrived). TNT takes that boost out. But making a strong team's rotation is also evidence of talent, so players with few possessions are pulled toward a prior based on program strength and minutes share. At 75–100 possessions, her own numbers and the prior count equally. Out of sample, TNT predicts a transfer's team-neutral impact at her new school better than CIS (ρ 0.71 vs 0.66), and the gap is largest for low-minute players (0.60 vs 0.40).",
+    "formula": "tnt = r·(impact − β·team_net) + (1−r)·(a + γ·team_net + δ·minutes share), r = poss/(poss+k); β, γ, δ, k fit from transfers (Calibration page)",
+    "source": "Synergy /playerimpactstats, /teamadjustedstats; transfers between consecutive seasons"
+  },
+  "team_effect": {
+    "group": "Outcomes",
+    "title": "Team effect",
+    "short": "How much her team inflated (+) or hid (−) her Synergy impact: raw impact minus Team-Neutral Talent.",
+    "formula": "impact − tnt"
+  },
+  "survey": {
+    "group": "Model",
+    "title": "Staff calibration survey",
+    "short": "Several staff members rate the same ~50 sampled Michigan player-seasons 1–5 on output. Their consensus is used to check and tune the model.",
+    "long": "The sample is stratified by season and talent level, plus ~10 seasons of the same players at other schools so the team adjustment can be checked. CSVs carry box-score context only, no model scores, and rows are shuffled per rater. Each rater is z-scored so harsh and generous graders count equally, weighted by their confidence. Rater agreement (ICC, Krippendorff's α, each rater vs the others) sets the ceiling on how closely any model can match. Fitting the weights and tiers to the survey is cross-validated (5-fold), so 50 rows can't overfit.",
+    "formula": "consensus = mean_rating + sd · Σ(conf·z_rater)/Σconf; fit maximises Spearman(season pct, consensus) − 0.05·|Δweights|"
+  }
+}
