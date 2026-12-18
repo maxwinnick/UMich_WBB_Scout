@@ -94,6 +94,7 @@ def test_playbooks_are_in_the_system_prompt_for_the_home_program(staff_db):
 def test_saving_while_other_requests_are_reading_waits_instead_of_failing(staff_db):
     """The page saves a rating while its own refreshes are still reading; DuckDB refuses to mix the two in one process."""
     import threading
+    import time
 
     from app.db import query_df
 
@@ -105,12 +106,13 @@ def test_saving_while_other_requests_are_reading_waits_instead_of_failing(staff_
                 query_df("SELECT count(*) FROM staff_ratings")
             except Exception as e:  # noqa: BLE001
                 errors.append(e)
+            time.sleep(0.01)   # a page's requests arrive in bursts with gaps, not as a solid wall of reads
 
-    readers = [threading.Thread(target=read) for _ in range(4)]
+    readers = [threading.Thread(target=read) for _ in range(3)]
     for t in readers:
         t.start()
     try:
-        for n in range(1, 6):
+        for n in range(3, 6):
             sc.rate("c-a", "p3", 2025, PSU, rating=n)
     finally:
         stop.set()

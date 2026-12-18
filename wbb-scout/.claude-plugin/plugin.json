@@ -1,6 +1,6 @@
 {
   "name": "wbb-scout",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "WBB Scout: NCAA D1 women's basketball analytics (recruiting, transfer portal, team style, pipelines) over a local database you build from your own Synergy API access + ESPN. Includes an MCP server for Claude and a local web app with an AI Assistant.",
   "author": { "name": "Max Winnick" },
   "keywords": ["basketball", "ncaa", "recruiting", "synergy", "analytics"],

@@ -26,20 +26,22 @@ def connect(read_only: bool = False):
     path = get_settings().db_path
     path.parent.mkdir(parents=True, exist_ok=True)
     fresh = not path.exists()  # a read on a blank install creates the file: give it the schema so queries don't fail
-    # several ingest processes may run at once: wait for the file lock instead of failing
-    for attempt in range(240):
+    # several ingest processes may run at once: wait for the file lock instead of failing (up to two minutes)
+    lock_until = time.monotonic() + 120
+    clash_until = time.monotonic() + 30
+    while True:
         try:
             con = duckdb.connect(str(path), read_only=read_only and not fresh)
             break
         except duckdb.IOException as e:
-            if "lock" not in str(e).lower() or attempt == 239:
+            if "lock" not in str(e).lower() or time.monotonic() > lock_until:
                 raise
             time.sleep(0.5)
         except (duckdb.ConnectionException, duckdb.BinderException) as e:
             # inside one process DuckDB refuses a writing connection while a read-only one is open (and the reverse):
             # a page that saves while its other requests are still reading. They last milliseconds, so wait them out.
             clash = ("different configuration", "file handle conflict", "already attached")
-            if not any(c in str(e).lower() for c in clash) or attempt >= 200:
+            if not any(c in str(e).lower() for c in clash) or time.monotonic() > clash_until:
                 raise
             time.sleep(0.05)
     try:
