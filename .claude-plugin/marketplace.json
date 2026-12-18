@@ -7,7 +7,7 @@
       "name": "wbb-scout",
       "source": "./wbb-scout",
       "description": "Women's college basketball analytics: build your own local Synergy + ESPN database, ask Claude about players, teams, recruits and the portal, and run the WBB Scout web app with an AI Assistant.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "category": "data"
     }
   ]
