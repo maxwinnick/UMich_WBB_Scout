@@ -55,6 +55,12 @@ case "${1:-start}" in
   *) echo "usage: start.sh [start|settings|load-data|stop|restart]" >&2; exit 2 ;;
 esac
 
+# An admin copy can point at a database kept somewhere else (for example the one in a development checkout), so the
+# installed app and the checkout show the same data: put WBB_DB_PATH=/full/path/wbb.duckdb in the settings file.
+if grep -Eq '^WBB_DB_PATH=.+' "$ENV_FILE"; then
+  WBB_DB_PATH="$(sed -n 's/^WBB_DB_PATH=//p' "$ENV_FILE" | tail -1)"; export WBB_DB_PATH
+fi
+
 say "Checking the Python environment (the first run takes 1-2 minutes)..."
 source "$HERE/scripts/ensure-venv.sh"   # sets PY and WBB_DB_PATH (inside $WBB_HOME)
 cd "$WBB_HOME"                          # the backend reads ./.env, i.e. your settings file

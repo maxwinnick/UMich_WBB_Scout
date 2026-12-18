@@ -10,6 +10,15 @@ from app import capabilities
 from app.commands import setup
 
 
+@pytest.fixture(autouse=True)
+def _signed_in(monkeypatch):
+    """These tests are about the plan and its bookkeeping, not about being signed in: a build machine has no credentials."""
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "synergy_client_id", "test-id")
+    monkeypatch.setattr(get_settings(), "synergy_client_secret", "test-secret")
+
+
 def _cmds(steps):
     return [" ".join(s.args[:2]) for s in steps]
 

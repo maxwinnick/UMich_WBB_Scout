@@ -43,7 +43,9 @@ def test_a_bad_download_is_refused(tmp_path, files, why):
 
 
 def test_a_development_copy_is_admin_and_never_overwritten():
-    assert updater.is_checkout() and updater.role() == "admin"     # the test suite runs from a git clone
+    if not updater.is_checkout():
+        pytest.skip("running from an unpacked copy, not a git clone")
+    assert updater.role() == "admin"
     with pytest.raises(updater.UpdateError, match="git"):
         updater.install()
 

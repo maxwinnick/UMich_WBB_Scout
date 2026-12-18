@@ -46,6 +46,33 @@ mkdir -p "$(dirname "$DEST")"
 mv "$SRC" "$DEST"
 chmod +x "$DEST"/*.command "$DEST"/scripts/*.sh
 
+# A real app icon to click: ~/Applications/WBB Scout.app starts the app and opens it in the browser.
+APP="$HOME/Applications/WBB Scout.app"
+if [ "$(uname)" = "Darwin" ]; then
+  mkdir -p "$APP/Contents/MacOS"
+  cat > "$APP/Contents/Info.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleName</key><string>WBB Scout</string>
+  <key>CFBundleDisplayName</key><string>WBB Scout</string>
+  <key>CFBundleIdentifier</key><string>app.wbbscout.launcher</string>
+  <key>CFBundleExecutable</key><string>wbb-scout</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>$(cat "$DEST/VERSION" 2>/dev/null || echo 0)</string>
+  <key>LSUIElement</key><true/>
+</dict></plist>
+PLIST
+  cat > "$APP/Contents/MacOS/wbb-scout" <<LAUNCH
+#!/bin/bash
+# Starts WBB Scout (or opens it if it is already running). The first start sets things up for a minute or two.
+osascript -e 'display notification "Starting… your browser will open in a moment." with title "WBB Scout"' >/dev/null 2>&1 || true
+exec "$DEST/scripts/start.sh" start >> "\$HOME/Library/Application Support/WBB Scout/logs/launcher.log" 2>&1
+LAUNCH
+  chmod +x "$APP/Contents/MacOS/wbb-scout"
+  mkdir -p "$HOME/Library/Application Support/WBB Scout/logs"
+fi
+
 say "Installed version $(cat "$DEST/VERSION" 2>/dev/null || echo '?') in: $DEST"
-echo "From now on, start it by double-clicking \"Start WBB Scout\" in that folder."
+echo "From now on, open \"WBB Scout\" from your Applications folder (in your home folder), Spotlight or Launchpad."
 exec "$DEST/scripts/start.sh" start

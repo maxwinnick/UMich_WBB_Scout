@@ -18,7 +18,9 @@ That downloads the latest version into a folder called **WBB Scout** in your hom
 the first time) and opens the app in your browser. If your Mac has no recent Python, the installer fetches a private
 copy for the app; nothing else on your computer is changed.
 
-After that, start it by double-clicking **Start WBB Scout** in that folder. Stop it with **Stop WBB Scout**.
+After that, open **WBB Scout** like any other app: from Spotlight (`Cmd` + `Space`, type "WBB Scout"), Launchpad, or the
+Applications folder inside your home folder. It keeps running in the background; to stop it, double-click **Stop WBB
+Scout** in the `WBB Scout` folder.
 
 Prefer not to use Terminal? Download the zip under "Assets" on the
 [Releases page](https://github.com/maxwinnick/UMich_WBB_Scout/releases/latest), unpack it, and double-click
@@ -143,6 +145,7 @@ Then open <http://localhost:5173>. Put `SYNERGY_CLIENT_ID` and `SYNERGY_CLIENT_S
 |---|---|
 | `WBB_HOME_TEAM_ID` | The Synergy team id the app is centred on. Blank means Michigan. |
 | `WBB_ADMIN=1` | Show the admin pages in a downloaded copy. |
+| `WBB_DB_PATH=/full/path/wbb.duckdb` | Use a database kept somewhere else, such as the one in a development checkout. |
 | `WBB_NO_AUTO_UPDATE=1` | Turn off the weekly check for new data. |
 
 ## Requirements
